@@ -1,0 +1,20 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: var(--radius);
+  white-space: nowrap;
+}
+
+.tag--accent {
+  color: var(--hot);
+  border-color: rgba(255, 20, 147, 0.45);
+  background: rgba(255, 20, 147, 0.08);
+}

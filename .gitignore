@@ -1,0 +1,11 @@
+node_modules
+dist
+.DS_Store
+*.log
+.env.local
+
+# Local secrets — never commit real Web3Forms keys
+api/config.php
+tmp-*.php
+tmp-*.html
+public/tmp-*.html

@@ -1,0 +1,251 @@
+/* ============================================================================
+   MONOLITH — Global Design System
+   Industrial · Technological · Premium
+   ----------------------------------------------------------------------------
+   Everything visual is driven by tokens declared here so the whole page shares
+   one consistent system (color, type scale, spacing, motion, borders).
+   ========================================================================== */
+
+:root {
+  /* --- Brand colors ------------------------------------------------------- */
+  --jet-black: #0a0a0a;
+  --cerulean: #007ba7;
+  --neon-pink: #ff1493;
+
+  /* --- Core palette ------------------------------------------------------- */
+  --bg: var(--jet-black);
+  --bg-elev: #071018;
+  --surface: #0b1520;
+  --surface-2: #0f1c28;
+  --line: rgba(0, 123, 167, 0.22);
+  --line-strong: rgba(0, 123, 167, 0.4);
+  --fg: #f2f7fa;
+  --fg-dim: #8aa3b0;
+  --fg-faint: #5c7380;
+
+  /* Cerulean = main collaboration with jet black; neon pink = exciting pop */
+  --accent: var(--cerulean);
+  --accent-dim: #0599cc;
+  --accent-glow: rgba(0, 123, 167, 0.32);
+  --hot: var(--neon-pink);
+  --hot-dim: #e01282;
+  --hot-glow: rgba(255, 20, 147, 0.35);
+  --accent-2: var(--neon-pink);
+
+  /* --- Typography --------------------------------------------------------- */
+  --font-display: 'Archivo', 'Arial Narrow', sans-serif;
+  --font-body: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+
+  /* Fluid type scale (clamp: min, preferred, max) */
+  --step--1: clamp(0.78rem, 0.74rem + 0.2vw, 0.9rem);
+  --step-0: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
+  --step-1: clamp(1.15rem, 1rem + 0.7vw, 1.5rem);
+  --step-2: clamp(1.5rem, 1.2rem + 1.4vw, 2.4rem);
+  --step-3: clamp(2rem, 1.4rem + 3vw, 3.6rem);
+  --step-4: clamp(2.8rem, 1.6rem + 6vw, 6rem);
+  --step-5: clamp(3.6rem, 1.5rem + 10vw, 9.5rem);
+
+  /* --- Spacing / layout --------------------------------------------------- */
+  --gutter: clamp(1.25rem, 0.8rem + 2.2vw, 3rem);
+  --section-y: clamp(5rem, 3rem + 8vw, 10rem);
+  --maxw: 1400px;
+  --radius: 0px; /* sharp, industrial */
+
+  /* --- Motion ------------------------------------------------------------- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur: 0.6s;
+
+  /* HUD grid — faint cerulean blueprint */
+  --grid-line: rgba(0, 123, 167, 0.06);
+}
+
+/* ---------------------------------------------------------------- Reset --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Film-grain + faint blueprint grid across the whole page */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(circle at 50% 30%, #000 0%, transparent 90%);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+::selection {
+  background: var(--hot);
+  color: #fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #1a2a35;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* --------------------------------------------------------------- Layout --- */
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-y);
+  z-index: 3;
+}
+
+/* Typographic helpers ------------------------------------------------------ */
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.text-dim {
+  color: var(--fg-dim);
+}
+.text-accent {
+  color: var(--hot);
+}
+
+.text-cerulean {
+  color: var(--accent);
+}
+
+/* Accessible focus */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 999;
+  background: var(--hot);
+  color: #fff;
+  padding: 0.75rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Utility: hairline divider with a technical tick */
+.rule {
+  height: 1px;
+  width: 100%;
+  background: var(--line);
+}

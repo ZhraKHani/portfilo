@@ -1,0 +1,110 @@
+.process__list {
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.process__step {
+  display: grid;
+  grid-template-columns: 40px 160px 1fr 200px;
+  gap: clamp(1rem, 0.5rem + 2vw, 3rem);
+  align-items: start;
+  padding-block: clamp(1.75rem, 1rem + 2vw, 3rem);
+  border-bottom: 1px solid var(--line);
+  transition: background 0.4s var(--ease);
+}
+.process__step:hover {
+  background: var(--surface);
+}
+
+.process__marker {
+  display: flex;
+  justify-content: center;
+  padding-top: 0.4rem;
+}
+.process__node {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--accent);
+  position: relative;
+  transition: background 0.4s var(--ease);
+}
+.process__node::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+.process__step:hover .process__node::after {
+  opacity: 1;
+}
+
+.process__phase {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-dim);
+  padding-top: 0.35rem;
+}
+
+.process__title {
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.4rem);
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+}
+.process__body {
+  font-size: var(--step-0);
+  line-height: 1.6;
+  max-width: 54ch;
+}
+
+.process__deliverables {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.4rem;
+}
+.process__deliverables li {
+  font-size: 0.75rem;
+  color: var(--fg-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding-left: 1rem;
+  position: relative;
+}
+.process__deliverables li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .process__step {
+    grid-template-columns: 24px 1fr;
+    grid-template-areas:
+      'marker phase'
+      'marker content'
+      'marker deliverables';
+    gap: 0.75rem 1rem;
+  }
+  .process__marker {
+    grid-area: marker;
+  }
+  .process__phase {
+    grid-area: phase;
+    padding-top: 0;
+  }
+  .process__content {
+    grid-area: content;
+  }
+  .process__deliverables {
+    grid-area: deliverables;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 0.5rem;
+  }
+}

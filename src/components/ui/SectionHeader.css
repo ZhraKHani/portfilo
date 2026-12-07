@@ -1,0 +1,35 @@
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+  max-width: 60ch;
+}
+
+.section-header--center {
+  align-items: center;
+  text-align: center;
+  margin-inline: auto;
+}
+
+.section-header__top {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.section-header__index {
+  color: var(--fg-faint);
+  font-size: var(--step--1);
+}
+
+.section-header__title {
+  font-size: var(--step-3);
+}
+
+.section-header__desc {
+  font-size: var(--step-1);
+  line-height: 1.5;
+  max-width: 54ch;
+}
